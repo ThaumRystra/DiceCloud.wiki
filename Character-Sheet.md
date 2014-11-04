@@ -1,4 +1,3 @@
-#Character Sheet
 ## Introduction
 The character sheet will be the players' main view of the game. It needs to get all the information they need on the screen and easily readable. 
 
