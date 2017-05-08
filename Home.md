@@ -1,1 +1,1 @@
--
+The wiki is publically editable. Feel free to contribute.
