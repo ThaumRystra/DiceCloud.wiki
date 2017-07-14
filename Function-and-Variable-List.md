@@ -1,9 +1,9 @@
-#Functions
+# Functions
 
 There are a lot of them. I'm using [Math.js](http://mathjs.org/) to parse the functions, so check out their [list of functions](http://mathjs.org/docs/reference/functions/categorical.html) for more details.
 
-#Variables
-###ability scores
+# Variables
+### ability scores
 
     strength
     dexterity
@@ -12,7 +12,7 @@ There are a lot of them. I'm using [Math.js](http://mathjs.org/) to parse the fu
     wisdom
     charisma
 
-###ability modifiers
+### ability modifiers
     strengthMod
     dexterityMod
     constitutionMod
@@ -20,16 +20,14 @@ There are a lot of them. I'm using [Math.js](http://mathjs.org/) to parse the fu
     wisdomMod
     charismaMod
 
-###stats
+### stats
     hitPoints
     experience
     proficiencyBonus
     speed
     armor
 
-###resources
-
-Note that levelXSpellSlots aren't currently working in calculations.
+### resources
 
     level1SpellSlots
     level2SpellSlots
@@ -47,13 +45,13 @@ Note that levelXSpellSlots aren't currently working in calculations.
     expertiseDice
     rageDamage
 
-###hit dice
+### hit dice
     d6HitDice
     d8HitDice
     d10HitDice
     d12HitDice
 
-###damage modifiers
+### damage modifiers
 
 This is where you find resistance, immunity and vulnerability. They will give you the number you multiply your damage recieved by, so `0` for immunity, `0.5` for resistance, and `2` for vulnerability.
 
@@ -71,7 +69,7 @@ This is where you find resistance, immunity and vulnerability. They will give yo
     slashingMultiplier
     thunderMultiplier
 
-###saves
+### saves
 
     strengthSave
     dexteritySave
@@ -80,7 +78,7 @@ This is where you find resistance, immunity and vulnerability. They will give yo
     wisdomSave
     charismaSave
 
-###skills
+### skills
 
     acrobatics
     animalHandling
