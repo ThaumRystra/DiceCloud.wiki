@@ -110,3 +110,10 @@ Where you replace <className> with the exact name of your class, so `FighterLeve
     level
 
 Level will return the sum of all your levels in all your classes. It is not based on your experience. If you have more experience than you need to level up, you'll need to increase your level in a class, or add a new class for this value to change.
+
+### Spell-specific variables
+
+Spells and spell attacks have access to a further 2 variables, inherited from their spell list
+
+    attackBonus
+    DC
