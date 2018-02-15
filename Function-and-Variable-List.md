@@ -1,6 +1,6 @@
 # Functions
 
-See the [list of functions](http://mathjs.org/docs/reference/functions/categorical.html) in Mathjs for more details.
+See the [list of functions](http://mathjs.org/docs/reference/functions.html) in Mathjs for more details.
 
 # Variables
 ### ability scores
