@@ -22,6 +22,7 @@ See the [list of functions](http://mathjs.org/docs/reference/functions.html) in 
 
 ### stats
     hitPoints
+    tempHP
     experience
     proficiencyBonus
     speed
