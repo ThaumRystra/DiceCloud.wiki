@@ -1,6 +1,8 @@
 # Class Helper Equations
 
-Referenced from [DiceCloud Helper Document](https://docs.google.com/spreadsheets/d/1UfZ9e9Z9XFiZ7uapyDxrh9UskZSmPGa-nWr7mCqzevw/edit#gid=0)
+Referenced from [DiceCloud Helper Document](https://docs.google.com/spreadsheets/d/1UfZ9e9Z9XFiZ7uapyDxrh9UskZSmPGa-nWr7mCqzevw/edit#gid=0)  
+Some of these equations need curly braces {} around them, depending on where you paste them.  
+These equations do not apply to multiclassing.
 
 ## Table of Contents   
 [Artificer](#artificer)  
