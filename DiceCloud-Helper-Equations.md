@@ -1,10 +1,20 @@
-# Class Helper Equations
+# DiceCloud Helper Forumlas and Equations
 
 Referenced from [DiceCloud Helper Document](https://docs.google.com/spreadsheets/d/1UfZ9e9Z9XFiZ7uapyDxrh9UskZSmPGa-nWr7mCqzevw/edit#gid=0)  
 Some of these equations need curly braces {} around them, depending on where you paste them.  
-These equations do not apply to multiclassing.
 
-## Table of Contents   
+## Table of Contents
+[Class Equations](#class-equations)  
+[Miscellaneous Equations](#miscellaneous-equations)  
+[Multiclassing Equations](#multiclassing-equations)  
+[Formatting Equations](#formatting-equations)
+[Tools](#tools)
+
+## Class Equations
+
+These equations do not apply to multiclassing.  
+
+### Classes   
 [Artificer](#artificer)  
 [Barbarian](#barbarian)  
 [Bard](#bard)  
@@ -19,7 +29,7 @@ These equations do not apply to multiclassing.
 [Warlock](#warlock)  
 [Wizard](#wizard)  
 
-## Artificer
+### Artificer
 
 | Property | Tab | Equation |
 | ------ | :---: | ------ |
@@ -361,3 +371,106 @@ Invocations Known (Fully Formatted) - Features Tab:
 | 9th | Journal (Class) | `min(max(WizardLevel-(17-1), 0), 1)` |
 | Arcane Recovery | Features | `Recover {ceil(WizardLevel / 2)} Spell Slots up to 5th` |
 | Max spell level | Feature (Attack) | `min(ceil(WizardLevel/2), 9)`<br/>*Useful for attacks where you want to show the range of damage of an attack with higher spell slots. Fireball, for instance, could have this equation in damage:<br/> `(8-{5+min(ceil(WizardLevel/2), 9)})d6`<br/> to show (8-14)d6 when you're 20th level.* |
+
+## Miscellaneous Equations
+
+| Property | Tab | Equation |
+| ------ | :---: | ------ |
+| Ability Up Non-Enabled Modifiers | Features | If you fully level your character but don't want to Enable and Disable ability modifiers (we use this for arena characters so we can quickly level or de-level them), then put the following equation in the EFFECT window for the stat you are raising. LVL = the level it should take effect, and the # is either a 1 or 2, depending on whether you're raising one stat or two.<br/>  `if (ClassLevel >= LVL, #, 0)` |
+| Average Hitpoints | Level Window, Journal Tab | `<Initial max HP for your class> + (max(ClassLevel - 1, 0) * <average HPs for your class>)` |
+| Brave (Halfling) | Features | Feature: Brave<br/> Add effect - Wisdom save, conditional benefit: "Advantage on saves vs. frighten"<br/> This will make an asterisk appear next to the Wisdom save on the Stats page, and when you click it to expand it it will tell you that you have "advantage on saves vs. frighten". AFAIK all frighten effects are Wisdom saves, but you could add the same conditional benefit on the other saves if you thought it necessary. |
+| Breath Weapon Damage | Features | Attack Bonus: `"Dex" + (constitutionMod + proficiencyBonus + 8)`<br/> Damage: `{2 + floor ((level-1)/5)}d6` |
+| Combining text & equations | Features | `{if (WizardLevel > 2, "I'm a lovely bunch of " + (6*5) + " coconuts, dodadodo", "")}` |
+| Great Weapon Master or Sharpshooter | Features | In your attack to hit:<br/> `max(strengthMod, dexterityMod) + proficiencyBonus - if (rageDamage > 4, 5, 0)`<br/> In your damage:<br/> `1dX + {max(strengthMod, dexterityMod) + if (rageDamage > 4, rageDamage + 5, rageDamage)}`<br/>*Use the enabled toggle on a feature to add +5 to your rageDamage*<br/>*The rageDamage check is in case you're also a Barbarian using a rageDamage for its real purpose (the maxiumum plus to a Barbarian's rageDamage is +4). This works for either scenario.* |
+| Scaling Cantrip Damage | Spells | `{floor((Level+1)/6)+1}dX`<br/> (replace x with the damage die of the cantrip) |
+| Warlock Spell Slots| Features | Your Spell Slots are currently Level `{if(WarlockLevel >= 9, 5, if (WarlockLevel >= 7, 4, if(WarlockLevel >= 5, 3, if(WarlockLevel >= 3, 2, 1))))}`<br/>*courtesy of [SuperSandwizard](https://www.reddit.com/user/SuperSandwizard) on Reddit* |
+
+Feats and Ability Improvement Reminders for Auto-Leveling - Features Tab:
+```
+{if (level >= 4, "**- You must increase an ability or add a feat for lvl 4.**", "")}
+{if (level >= 8, "**- You must increase an ability or add a feat for lvl 8.**", "")}
+{if (level >= 12, "**- You must increase an ability or add a feat for lvl 12.**", "")}
+{if (level >= 16, "**- You must increase an ability or add a feat for lvl 16.**", "")}
+{if (level >= 19, "**- You must increase an ability or add a feat for lvl 18.**", "")}
+```
+
+## Multiclassing Equations  
+
+### Spellcasting
+
+*This is for spellcasting only. For other rules, look at page 163-164 of the PHB.*
+
+| Steps | Equation |
+| ------ | ------ |
+| Add up your levels | |
+| Case 1 - Full Caster| `{BardLevel + ClericLevel + DruidLevel + SorcererLevel + WizardLevel + (floor((PaladinLevel + RangerLevel) / 2)) + (floor((RogueLevel + FighterLevel) / 3)) }` |
+| Full Caster (Bard, cleric, druid, sorcerer, wizard) | `<Class>Level` |
+| Partial Caster (Artificer, paladin, ranger) | `(floor(<Class>Level / 2)` |
+| Mini Caster (Rogue Arcane Trickster or Fighter Eldritch Knight) | `(floor(<Class>Level / 3)` |
+| Add lvls up with () ex: | `(<Class1>Level + (floor(<Class2>Level / 2) + (floor(<Class3>Level / 3))` |
+| Example 1 (Wizard/Paladin) | `(WizardLevel + (floor(PaladinLevel / 2)))` |
+| Example 2 (Cleric/Ranger) | `(ClericLevel + (floor(RangerLevel / 2)))` |
+| Example 3 (Bard/Rogue (Arcane Trickster)) | `(BardLevel + (floor(RogueLevel / 3)))` |
+| Replace Equation | Replace the ReplaceMe below with your () equations |  
+
+| Spell Slots | Equation |
+| --- | ---|
+| 1st | `min(1 + ReplaceMe, 4)` |
+| 2nd | `if (ReplaceMe < 3, 0, 2 + min(floor(ReplaceMe/4),1))` |
+| 3rd | `if (ReplaceMe < 5, 0, 2 + min(floor(ReplaceMe/6),1))` |
+| 4th | `if (ReplaceMe < 7, 0, 1 + min(floor(ReplaceMe/8),1) + min(floor(ReplaceMe/9),1))` |
+| 5th | `if (ReplaceMe < 9, 0, 1 + min(floor(ReplaceMe/10),1) + min(floor(ReplaceMe/18),1))` |
+| 6th | `if (ReplaceMe < 11, 0, 1 + min(floor(ReplaceMe/19),1))` |
+| 7th | `if (ReplaceMe < 13, 0, 1 + min(floor(ReplaceMe/20),1))` |
+| 8th | `if (ReplaceMe < 15, 0, 1)` |
+| 9th | `if (ReplaceMe < 17, 0, 1)` |  
+
+| Ranger/Cleric | Equation |
+| --- | --- |
+| Total Spell Level | `(floor(RangerLevel / 2) + ClericLevel)` |
+| 1st | `min(1 + (floor(RangerLevel / 2) + ClericLevel), 4)` |
+| 2nd | `if ((floor(RangerLevel / 2) + ClericLevel) < 3, 0, 2 + min(floor((floor(RangerLevel / 2) + ClericLevel)/4),1))` |
+| 3rd | `if ((floor(RangerLevel / 2) + ClericLevel) < 5, 0, 2 + min(floor((floor(RangerLevel / 2) + ClericLevel)/6),1))` |
+| 4th | `if ((floor(RangerLevel / 2) + ClericLevel) < 7, 0, 1 + min(floor((floor(RangerLevel / 2) + ClericLevel)/8),1) + min(floor((floor(RangerLevel / 2) + ClericLevel)/9),1))` |
+| 5th | `if ((floor(RangerLevel / 2) + ClericLevel) < 9, 0, 1 + min(floor((floor(RangerLevel / 2) + ClericLevel)/10),1) + min(floor((floor(RangerLevel / 2) + ClericLevel)/18),1))` |
+| 6th | `if ((floor(RangerLevel / 2) + ClericLevel) < 11, 0, 1 + min(floor((floor(RangerLevel / 2) + ClericLevel)/19),1))` |
+| 7th | `if ((floor(RangerLevel / 2) + ClericLevel) < 13, 0, 1 + min(floor((floor(RangerLevel / 2) + ClericLevel)/20),1))` |
+| 8th | `if ((floor(RangerLevel / 2) + ClericLevel) < 15, 0, 1)` |
+| 9th | `if ((floor(RangerLevel / 2) + ClericLevel) < 17, 0, 1)` |
+
+## Formatting Equations  
+
+| Property | Tab | Equation |
+| ------ | :---: | ------ |
+| Conditional Text Visibility | Feature | To make text appear conditionally, you need to put the following in a smart input field (the ones with the curly brackets { } icon):<br/> `{if( level>=5, "Your level is 5 or more", "Your level is under 5" )}` <br/>replacing level>=5 with whatever condition you want, e.g. DruidLevel>3, ki=0, etc. The strings can be changed too - the first one is displayed if the condition is true, and the second one if it is false. (NB: you'll have to put "" - an empty string - in place of one of the strings if you want it not to display at all if or unless a condition is met). <br/><br/> You can do a similar thing in numerical effect fields - for example if you wanted to choose your 8th-level ASIs before you actually get them, you could create a Strength effect that adds `if(level>=8, 2, 0)`. Unfortunately, this isn't possible for Advantage/Disadvantage or Conditional Benefit effects. |
+| Dialog Box Visibility | Any | Using a triple dash ( --- ) creates a break in the text. Only words above the triple-dash are visible unless the window is expanded |
+| Google Drive Direct Link Generator: | Any | https://sites.google.com/site/gdocs2direct/ |
+|  |  |  |
+| Image Code Front | Any | `<div style="float: center; padding-left: 10px; margin-right:-5px; margin-top: -5px;"><img src="` |
+| Image Code Back | Any | `" class="mail" alt="anything" style="max-width: 225px;"/> </div>` |
+| Image Code Entire | Any | `<div style="float: right; padding-left: 10px; margin-right:-5px; margin-top: -5px;"><img src="IMAGE URL" class="mail" alt="anything" style="max-width: 250px;"/></div>` |
+| Alternate Image Code (centering works) | Any | `<div style="text-align:center; margin-top:20px;"><img align="center" src="IMAGE LINK GOES HERE" class="mail" style="max-height:600px;"></div>` |
+| Alternate Image Code Front | Any | `<div style="text-align:center; margin-top:20px;"><img align="center" src="` |
+| Alternate Image Code Back | Any | `" class="mail" alt="ALT TEXT GOES HERE" style="max-height:600px;"></div>` |
+| Third Image Code  | Any | `![Alt text](URL GOES HERE "Image Description on Hover")` |
+| Linebreak  | Any | Add 2 spaces after the last word in a line before going to the next line |
+|  |  |  |
+| Header Codes | Any | |
+| H1 |  | `<h1>Header</h1>` |
+| H2 |  | `<h2>Header</h2>` |
+| H3 |  | `<h3>Header</h3>` |
+| H1 |  | `# Header 1 #` |
+| H2 |  | `## Header 2 ##` |
+| H3 |  | `### Header 3 ###` |
+|  |  |  |
+| Multiple Damage Types |  | `2d6 + strengthMod slashing + 2d6` and then select fire for the damage type |
+  
+Table Code - Any:
+```
+| Header 1 | Header 2 |  
+| :----: | :----: |  
+| Data 1 | Data 2 |  
+```
+
+## Tools  
+[Zhu's Auto Character Creator & Spellbook Manager](https://andrew-zhu.com/dnd/dicecloudtools/)
