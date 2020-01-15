@@ -7,7 +7,7 @@ Some of these equations need curly braces {} around them, depending on where you
 [Class Equations](#class-equations)  
 [Miscellaneous Equations](#miscellaneous-equations)  
 [Multiclassing Equations](#multiclassing-equations)  
-[Formatting Equations](#formatting-equations)
+[Formatting Equations](#formatting-equations)  
 [Tools](#tools)
 
 ## Class Equations
