@@ -232,7 +232,7 @@ Druid Walker in Dreams - Features Tab:
 | Lay on Hands | | `PaladinLevel * 5` |
 | Aura of Protection| | `max(1, charismaMod)` |
 | Aura Size | | `if (PaladinLevel > 17, 30, 10)` |
-| Spells Known  | Spellbook (Max prepared spells) | `{max((charismaMod + floor(PaladinLevel / 2)),1)}` |
+| Spells Known  | Spellbook (Max prepared spells) | `max((charismaMod + floor(PaladinLevel / 2)),1)` |
 | 1st | Journal (Class) | `(min(floor(PaladinLevel/2),1) * 2) + min(floor(PaladinLevel/3),1) + min(floor(PaladinLevel/5),1)` |
 | 2nd | Journal (Class) | `(min(floor(PaladinLevel/5),1) * 2) + min(floor(PaladinLevel/7),1)` |
 | 3rd | Journal (Class) | `(min(floor(PaladinLevel/9),1) * 2) + min(floor(PaladinLevel/11),1)` |
