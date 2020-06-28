@@ -277,7 +277,7 @@ Druid Walker in Dreams - Features Tab:
 | Metamagic | Feature | `if (SorcererLevel > 2, 2 + min(floor(SorcererLevel/10),1) + min(floor(SorcererLevel/17),1),0)` |
 | Cantrips  | Spellbook (Description) | `4 + (min(floor(SorcererLevel/4),1)) + min(floor(SorcererLevel/10),1)` |
 | Cantrips Known Text | Description line of Spell Container | `You know **{4 + (min(floor(SorcererLevel/4),1)) + min(floor(SorcererLevel/10),1)} cantrips.**` |
-| Spells Known | Spellbook (Max prepared spells) | `if (SorcererLevel < 12, SorcererLevel + 1, 12 + min(floor(SorcererLevel/13),1) + min(floor(SorcererLevel/15),1) + min(floor(SorcererLevel/17),1))` |
+| Spells Known | Spellbook (Max prepared spells) | `if (SorcererLevel <= 9, SorcererLevel + 1, if (SorcererLevel <= 18, 6 + ceil(SorcererLevel/2),15))` |
 | 1st | Journal (Class) | `2 + min(SorcererLevel-1, 2)` |
 | 2nd | Journal (Class) | `min(max(SorcererLevel-(3-1), 0), 1)*2 + min(max(SorcererLevel-(4-1), 0), 1)` |
 | 3rd | Journal (Class) | `min(max(SorcererLevel-(5-1), 0), 1)*2 + min(max(SorcererLevel-(6-1), 0), 1)` |
