@@ -100,6 +100,7 @@ Barbarian Storm Herald (3rd and 14th) - Features Tab:
 | Bardic Inspiration Die | Features | `d{6+(min(floor(BardLevel/5), 3) * 2)}` |
 | Song of Rest | Features | `1d{if (BardLevel > 8, 6 + ((ceil((BardLevel - 4)/4) -1) * 2), 6)}` |
 | Song of Rest w/ level change | Features | `**Bardic Inspiration**: Use a BA to give one creature a **d{6+(min(floor(BardLevel/5), 3) * 2)}** for saves, attacks, and skill checks. Resets on **{if (BardLevel >= 5, "Short", "Long")} Rest.**` |
+| Magical Secrets | Features | `You know **{if (BardLevel >= 10, floor((BardLevel - 2)/4)*2 - 2 ,0)}** spells or cantrips from any other class.` |
 | Glamour Mantle Temp HP |  | `5 + (min(floor(BardLevel/5), 3) * 3)` |
 | Whispers Psychic Blades | Features | `{if (BardLevel > 14, 8, (if (BardLevel > 9, 5, (if (BardLevel > 4, 3, if (BardLevel > 2, 2, ""))))))}{if (BardLevel > 2, "d6 psychic.", "")}` |
 
