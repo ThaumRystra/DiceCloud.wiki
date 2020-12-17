@@ -1,4 +1,4 @@
-# DiceCloud Helper Forumlas and Equations
+# DiceCloud Helper Formulas and Equations
 
 Referenced from [DiceCloud Helper Document](https://docs.google.com/spreadsheets/d/1UfZ9e9Z9XFiZ7uapyDxrh9UskZSmPGa-nWr7mCqzevw/edit#gid=0)  
 Some of these equations need curly braces {} around them, depending on where you paste them.  
