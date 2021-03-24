@@ -327,7 +327,7 @@ Metamagic Simple Text:
 | Cantrips | Spellbook (Description) | `{(min(floor(WarlockLevel/4),1) + 2) + min(floor(WarlockLevel/10),1)}`<br/>*If you're using Pact of the Tome, remember to add 3 to the equation:<br/> `{(min(floor(WarlockLevel/4),1) + 2) + min(floor(WarlockLevel/10),1) + 3}`* |
 | Cantrips Known Text | Description line of Spell Container | `You know **{(min(floor(WarlockLevel/4),1) + 2) + min(floor(WarlockLevel/10),1)} cantrips.**` |
 | Spells Known | Spellbook (Max prepared spells) | `if (WarlockLevel > 9, floor((WarlockLevel-9)/2) + 10, WarlockLevel + 1)` |
-| Spell Slots | Features | `You have You have {max (1, min (WarlockLevel, 2), min (WarlockLevel - 8, 3), min (WarlockLevel - 13, 4))} Warlock spell slot{if(WarlockLevel>1,"s","")}`
+| Spell Slots | Features | `You have {max (1, min (WarlockLevel, 2), min (WarlockLevel - 8, 3), min (WarlockLevel - 13, 4))} Warlock spell slot{if(WarlockLevel>1,"s","")}`
 | Spell Slots Level | Features | `Your spell slots are level {min(ceil(WarlockLevel/2),5)}` |
 | 1st | Journal (Class) | `if(WarlockLevel<3, WarlockLevel, 0)` |
 | 2nd | Journal (Class) | `if(ceil(WarlockLevel/2)==2, 2, 0)` |
