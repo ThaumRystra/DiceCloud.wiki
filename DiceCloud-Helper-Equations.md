@@ -326,8 +326,9 @@ Metamagic Simple Text:
 | ------ | :---: | ------ |
 | Cantrips | Spellbook (Description) | `{(min(floor(WarlockLevel/4),1) + 2) + min(floor(WarlockLevel/10),1)}`<br/>*If you're using Pact of the Tome, remember to add 3 to the equation:<br/> `{(min(floor(WarlockLevel/4),1) + 2) + min(floor(WarlockLevel/10),1) + 3}`* |
 | Cantrips Known Text | Description line of Spell Container | `You know **{(min(floor(WarlockLevel/4),1) + 2) + min(floor(WarlockLevel/10),1)} cantrips.**` |
-| Spell Slots | Features | `{max (1, min (WarlockLevel, 2), min (WarlockLevel - 8, 3), min (WarlockLevel - 13, 4))}`<br/>*This is for your features tab to show what spell level you're casting at* |
-| Spells Known| Spellbook (Max prepared spells) | `if (WarlockLevel > 9, floor((WarlockLevel-9)/2) + 10, WarlockLevel + 1)` |
+| Spells Known | Spellbook (Max prepared spells) | `if (WarlockLevel > 9, floor((WarlockLevel-9)/2) + 10, WarlockLevel + 1)` |
+| Spell Slots | Features | `You have You have {max (1, min (WarlockLevel, 2), min (WarlockLevel - 8, 3), min (WarlockLevel - 13, 4))} Warlock spell slot{if(WarlockLevel>1,"s","")}`
+| Spell Slots Level | Features | `Your spell slots are level {min(ceil(WarlockLevel/2),5)}` |
 | 1st | Journal (Class) | `if(WarlockLevel<3, WarlockLevel, 0)` |
 | 2nd | Journal (Class) | `if(ceil(WarlockLevel/2)==2, 2, 0)` |
 | 3rd | Journal (Class) | `if(ceil(WarlockLevel/2)==3,2,0)`  |
@@ -340,7 +341,6 @@ Metamagic Simple Text:
 | Invocations Known | Features | `{if (WarlockLevel < 2, 0, 2 + min(floor(WarlockLevel/5),1) + min(floor(WarlockLevel/7),1) + min(floor(WarlockLevel/9),1) + min(floor(WarlockLevel/12),1) + min(floor(WarlockLevel/15),1) + min(floor(WarlockLevel/18),1))}` |
 | Eldritch Blast Damage | | `1d10 for {if(Level >= 17, 4, if(Level >= 11, 3, if(Level >= 5, 2, 1)))} beams` |
 | Eldritch Blast Damage2 | | `x{floor((WarlockLevel + 1) / 6) + 1} beam{if (WarlockLevel > 4, "s","")}, 1d10 + {charismaMod}` |
-| Warlock Spell Slots | Features | `Your Spell Slots are currently Level {if(WarlockLevel >= 9, 5, if (WarlockLevel >= 7, 4, if(WarlockLevel >= 5, 3, if(WarlockLevel >= 3, 2, 1))))}` |
 
 Invocations Known (Fully Formatted) - Features Tab:
 ```
