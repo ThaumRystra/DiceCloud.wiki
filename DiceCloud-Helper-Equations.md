@@ -36,7 +36,7 @@ These equations do not apply to multiclassing.
 | Maximum Magical Tinkering Objects | Features | `max(intelligenceMod, 1)` |
 | Cantrips Known | Spellbook<br/>Description | `min(max(ceil((ArtificerLevel - 9) / 4), 0), 2) + 2` |
 | Cantrips Known Text | Description line of Spell Container | `You know **{min(max(ceil((ArtificerLevel - 9) / 4), 0), 2) + 2} cantrips.**` |
-| Spells Known | Spellbook (Max prepared spells) | `min(max(ceil((ArtificerLevel - 9) / 4), 0), 2) + 2` |
+| Spells Known | Spellbook (Max prepared spells) | `max(1, intelligenceMod + floor(ArtificerLevel/2))` |
 | 1st | Journal (Class) | `2 + min(floor(ArtificerLevel/2.5),2)` |
 | 2nd | Journal (Class) | `(min(floor(ArtificerLevel/5),1) * 2) + min(floor(ArtificerLevel/7),1)` |
 | 3rd | Journal (Class) | `(min(floor(ArtificerLevel/9),1) * 2) + min(floor(ArtificerLevel/11),1)` |
