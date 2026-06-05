@@ -42,8 +42,8 @@ These equations do not apply to multiclassing.
 | 3rd | Journal (Class) | `(min(floor(ArtificerLevel/9),1) * 2) + min(floor(ArtificerLevel/11),1)` |
 | 4th | Journal (Class) | `min(floor(ArtificerLevel/13),1) + min(floor(ArtificerLevel/15),1) + min(floor(ArtificerLevel/17),1)` |
 | 5th | Journal (Class) | `min(floor(ArtificerLevel/17),1) + min(floor(ArtificerLevel/19),1)` |
-| Infusions Known   | Features | `if (ArtificerLevel > 1, min(3 + ceil(max(ArtificerLevel - 3,0) / 3.75),8), 0)` |
-| Infused Items | Features | `if (ArtificerLevel > 1, ceil((ArtificerLevel)/ 5) + 1, 0)` |
+| Infusions Known   | Features | `if (ArtificerLevel > 1, 2 * ceil((ArtificerLevel - 1)/ 4) + 2, 0)` |
+| Infused Items | Features | `if (ArtificerLevel > 1, ceil((ArtificerLevel - 1)/ 4) + 1, 0)` |
 
 Tool Expertise:
 
